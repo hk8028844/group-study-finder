@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Group Finder</title>
+  <meta name="description" content="Find a study group by course, day and mode, join one that has seats left, or start your own.">
+  <meta name="theme-color" content="#2f5d50">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232f5d50'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23f5f2ea'%3ESG%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#groups-heading">Skip to study groups</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <div>
+        <h1>Study Group Finder</h1>
+        <p>Find people to study with. Join a group that has seats left, or start your own.</p>
+      </div>
+      <div class="account" id="account" aria-label="Account"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <noscript><p class="message error">This page needs JavaScript to load the study groups.</p></noscript>
+
+    <form class="filters" id="filter-form" role="search" aria-label="Find a study group">
+      <div class="field field-search">
+        <label for="search">Search</label>
+        <input type="search" id="search" name="search" placeholder="Course or title, e.g. revision" autocomplete="off" maxlength="60">
+      </div>
+
+      <div class="field">
+        <label for="filter-course">Course</label>
+        <select id="filter-course" name="course">
+          <option value="">All courses</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="filter-day">Day</label>
+        <select id="filter-day" name="day">
+          <option value="">Any day</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="filter-mode">Mode</label>
+        <select id="filter-mode" name="mode">
+          <option value="">Any mode</option>
+        </select>
+      </div>
+
+      <button type="button" class="button-text" id="clear-filters" hidden>Clear filters</button>
+
+      <label class="remember" for="remember">
+        <input type="checkbox" id="remember" name="remember">
+        Remember my course, day and mode filters on this device
+      </label>
+    </form>
+
+    <section class="results" aria-labelledby="groups-heading">
+      <div class="results-head">
+        <h2 id="groups-heading" tabindex="-1">Study groups</h2>
+        <p id="summary"></p>
+      </div>
+      <p id="message" class="message" role="status"></p>
+      <div id="group-list" class="group-list" aria-busy="true"></div>
+    </section>
+
+    <details class="create" id="create-panel">
+      <summary><h2 id="create-heading">Can't find a group? Create one</h2></summary>
+
+      <form class="create-form" id="create-form" aria-labelledby="create-heading" autocomplete="off">
+        <div class="field">
+          <label for="new-course">Course</label>
+          <input type="text" id="new-course" name="course" maxlength="20" placeholder="e.g. CS 344" required>
+        </div>
+
+        <div class="field wide">
+          <label for="new-title">Group title</label>
+          <input type="text" id="new-title" name="title" minlength="5" maxlength="60" placeholder="e.g. Midterm revision" required>
+        </div>
+
+        <div class="field">
+          <label for="new-day">Day</label>
+          <select id="new-day" name="day" required>
+            <option value="">Choose a day</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="new-time">Start time</label>
+          <input type="time" id="new-time" name="time" required>
+        </div>
+
+        <div class="field">
+          <label for="new-duration">Length</label>
+          <select id="new-duration" name="duration" required></select>
+        </div>
+
+        <div class="field">
+          <label for="new-capacity">Capacity (2 to 12)</label>
+          <input type="number" id="new-capacity" name="capacity" min="2" max="12" step="1" inputmode="numeric" required>
+        </div>
+
+        <fieldset class="field mode-field">
+          <legend>Mode</legend>
+          <div class="radio-group">
+            <label class="radio"><input type="radio" name="mode" value="On campus" required> On campus</label>
+            <label class="radio"><input type="radio" name="mode" value="Online"> Online</label>
+          </div>
+        </fieldset>
+
+        <div class="field full">
+          <label for="new-location">Location or meeting link</label>
+          <input type="text" id="new-location" name="location" maxlength="80" placeholder="e.g. Library, table 3" required>
+        </div>
+
+        <div id="create-message" class="message error full" role="alert" hidden></div>
+
+        <div class="form-actions full">
+          <button type="submit" class="button" id="create-submit">Create group</button>
+          <button type="button" class="button secondary" id="cancel-edit" hidden>Cancel editing</button>
+        </div>
+      </form>
+    </details>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-name">Study Group Finder</p>
+        <p>Groups are saved on the server, so they are still here after a refresh.</p>
+      </div>
+      <p><a href="#top">Back to top</a></p>
+    </div>
+  </footer>
+
+  <dialog id="auth-dialog" aria-labelledby="auth-title">
+    <form class="dialog-form" id="auth-form">
+      <h2 id="auth-title">Log in</h2>
+      <p id="auth-notice" class="notice" hidden></p>
+
+      <div class="field">
+        <label for="auth-username">Username</label>
+        <input type="text" id="auth-username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" title="3 to 20 letters, numbers or underscores" required>
+      </div>
+
+      <div class="field" id="auth-name-field" hidden>
+        <label for="auth-name">Your name</label>
+        <input type="text" id="auth-name" name="display_name" autocomplete="name" minlength="2" maxlength="30" disabled>
+      </div>
+
+      <div class="field">
+        <label for="auth-password">Password</label>
+        <input type="password" id="auth-password" name="password" autocomplete="current-password" maxlength="72" required>
+        <p class="hint" id="auth-password-hint" hidden>At least 8 characters.</p>
+      </div>
+
+      <div id="auth-error" class="message error" role="alert" hidden></div>
+
+      <div class="dialog-actions">
+        <button type="button" class="button-text" id="auth-switch">Create a new account</button>
+        <button type="button" class="button secondary" id="auth-cancel">Cancel</button>
+        <button type="submit" class="button" id="auth-submit">Log in</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+    <form method="dialog" class="dialog-form">
+      <h2 id="confirm-title">Delete this group?</h2>
+      <p id="confirm-text"></p>
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" class="button secondary">Keep it</button>
+        <button type="submit" value="confirm" class="button danger" id="confirm-ok">Delete group</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

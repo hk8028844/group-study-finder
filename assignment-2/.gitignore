@@ -1,0 +1,6 @@
+# Local database and PHP session files are never committed
+data/*.sqlite
+data/*.sqlite-*
+data/*.db
+*.log
+.DS_Store
