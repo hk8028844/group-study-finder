@@ -91,3 +91,8 @@ Claude (Anthropic's AI assistant) was used to help with project planning and the
 ## Credits
 
 No external libraries, frameworks, templates, fonts or images were used.
+
+## Project stages
+
+- **Assignment 1** (this folder): client-side prototype in HTML, CSS and JavaScript. Live at the demo link above.
+- **Assignment 2**: PHP + PDO + SQLite + Fetch version in [`assignment-2/`](assignment-2/). Setup, screenshots, API and tests are in [`assignment-2/README.md`](assignment-2/README.md).
