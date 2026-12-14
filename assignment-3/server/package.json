@@ -1,0 +1,28 @@
+{
+  "name": "study-group-finder-server",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Express + MongoDB API for Study Group Finder (CS 344, Assignment 3)",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "seed": "node scripts/seed.js",
+    "test": "node --test --test-concurrency=1 tests/api.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^9.13.4"
+  },
+  "devDependencies": {
+    "supertest": "^7.0.0"
+  }
+}

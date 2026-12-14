@@ -2,6 +2,7 @@
 
 **CS 344 Web Engineering – Assignment 1**  
 **Assigned Idea:** 06 – Study Group Finder  
+**Instructor rule / data variant:** _<write your rule here and say where it shows up in the app>_
 **Live Demo:** https://hk8028844.github.io/group-study-finder/
 
 Study Group Finder is a simple web application that helps students find and join study groups for their courses. Students can browse available groups, search and filter them, check meeting details and available seats, or create a new group if they cannot find a suitable one.
@@ -96,3 +97,4 @@ No external libraries, frameworks, templates, fonts or images were used.
 
 - **Assignment 1** (this folder): client-side prototype in HTML, CSS and JavaScript. Live at the demo link above.
 - **Assignment 2**: PHP + PDO + SQLite + Fetch version in [`assignment-2/`](assignment-2/). Setup, screenshots, API and tests are in [`assignment-2/README.md`](assignment-2/README.md).
+- **Assignment 3**: React + Express + MongoDB version in [`assignment-3/`](assignment-3/). Setup, API, roles, tests and screenshots are in [`assignment-3/README.md`](assignment-3/README.md).

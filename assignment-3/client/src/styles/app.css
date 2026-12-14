@@ -1,0 +1,293 @@
+/* ======================================================================
+   Assignment 3 additions. The Assignment 1 and 2 styles (style.css) are
+   unchanged; this file only adds what the React version needs.
+   ====================================================================== */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* headings and <main> receive focus after a page change; they are not controls, so no ring */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* main navigation under the header */
+
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.main-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.25rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+
+.main-nav a:hover {
+  color: var(--ink);
+  border-bottom-color: var(--line-strong);
+}
+
+.main-nav a[aria-current="page"] {
+  color: var(--green);
+  border-bottom-color: var(--green);
+}
+
+/* small label next to a name or a day */
+
+.badge {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.05rem 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--green-dark);
+  background: var(--green-tint);
+  border: 1px solid var(--green);
+  border-radius: 999px;
+  vertical-align: middle;
+}
+
+/* form errors next to the field */
+
+.field-error {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--clay);
+}
+
+.create-login {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  padding: var(--space-2);
+}
+
+/* details page (was group.php) */
+
+.back-link {
+  margin-bottom: var(--space-2);
+}
+
+.detail {
+  max-width: 40rem;
+  padding: var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.detail h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.5rem;
+}
+
+.detail h3 {
+  margin: var(--space-3) 0 var(--space-1);
+  font-size: 1.1rem;
+}
+
+.detail .course {
+  margin-bottom: var(--space-2);
+  font-size: 0.8rem;
+}
+
+.detail .note {
+  margin-top: var(--space-2);
+}
+
+.detail .card-actions {
+  margin-top: var(--space-2);
+}
+
+/* summary tiles (schedule and admin pages) */
+
+.stat-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-1);
+  margin: var(--space-2) 0;
+}
+
+.stat-tiles > div {
+  padding: var(--space-2);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.stat-tiles dt {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.stat-tiles dd {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.free-days {
+  margin-bottom: var(--space-2);
+}
+
+/* my schedule: one block per weekday */
+
+.week {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.week-day {
+  padding: var(--space-2);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.week-day.is-free {
+  background: transparent;
+  border-style: dashed;
+}
+
+.week-day.is-today {
+  border: 2px solid var(--green);
+}
+
+.week-day h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.05rem;
+}
+
+.week-day ul {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.session-time {
+  font-weight: 700;
+}
+
+.session-title {
+  overflow-wrap: anywhere;
+}
+
+.session .hint {
+  overflow-wrap: anywhere;
+}
+
+/* admin summary */
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+}
+
+th,
+td {
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+thead th {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  background: var(--band);
+}
+
+progress {
+  width: 7rem;
+  height: 0.8rem;
+  accent-color: var(--green);
+  vertical-align: middle;
+}
+
+.percent {
+  margin-left: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-section h3,
+section > h3 {
+  margin: var(--space-3) 0 var(--space-1);
+  font-size: 1.1rem;
+}
+
+.day-bars {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.day-bars li {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr 2rem;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.day-bars progress {
+  width: 100%;
+}
+
+.group-card .hint {
+  font-size: 0.85rem;
+}
+
+/* tablet */
+
+@media (min-width: 600px) {
+  .stat-tiles {
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  }
+
+  .week {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* desktop */
+
+@media (min-width: 1024px) {
+  .week {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

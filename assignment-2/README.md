@@ -137,6 +137,6 @@ GitHub Pages cannot run PHP, so the Assignment 1 live demo stays on Pages and th
 
 ## AI assistance disclosure
 
-Claude (Anthropic's AI assistant) was used to help build this stage: the PHP back end, database schema, front-end changes, automated tests and these documents. I reviewed the code, ran the tests and the application, and can explain how each part works. _<Edit this sentence so it describes your own part accurately.>_
+Claude (Anthropic's AI assistant) wrote most of the PHP back end, database schema, front-end changes, tests and documents for this stage. I gave it the assignment brief and my Assignment 1 code, and I will run the application and explain how each part works at the viewing. _<Add anything else you did yourself, and delete anything here that is not true for you.>_
 
 No third-party libraries or assets are used: PHP's standard library, PDO/SQLite, and the browser's built-in `fetch`, `dialog` and `localStorage`. The Assignment 1 styles and layout are my own earlier work.

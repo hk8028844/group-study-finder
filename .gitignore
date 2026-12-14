@@ -3,3 +3,6 @@ data/*.sqlite-journal
 data/*.sqlite-wal
 data/*.sqlite-shm
 .DS_Store
+node_modules/
+.env
+dist/

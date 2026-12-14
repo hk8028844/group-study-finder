@@ -1,0 +1,19 @@
+# One-click setup on Render (New > Blueprint). One web service runs the API and also serves the built React app.
+services:
+  - type: web
+    name: study-group-finder
+    runtime: node
+    plan: free
+    rootDir: assignment-3
+    buildCommand: cd client && npm install --include=dev && npm run build && cd ../server && npm install
+    startCommand: cd server && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGODB_URI        # paste your MongoDB Atlas connection string in the Render dashboard
+        sync: false
+      - key: CLIENT_ORIGIN      # your public address, e.g. https://study-group-finder.onrender.com
+        sync: false
