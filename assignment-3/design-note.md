@@ -16,6 +16,17 @@ Only what changed since Assignment 2. The user problem, the people it is for and
 
 Unchanged: the six sample groups, the validation rules and messages, the card layout and colours, the clash and full-group behaviour, the JSON reply format, and the order of checks (401, 404, 403, 422).
 
+## Architecture
+
+```mermaid
+flowchart LR
+    B["Browser: React app"] -->|"fetch /api with cookie and X-CSRF-Token"| E["Express API"]
+    E --> M["Middleware: origin check, JSON only, cookie to user, CSRF"]
+    M --> R["Routes: auth, groups, me, admin"]
+    R --> S["Services: seats, clashes, duplicates, roles"]
+    S --> D[("MongoDB Atlas: users, groups, loginattempts")]
+```
+
 ## Data model
 
 ```mermaid
@@ -58,6 +69,24 @@ erDiagram
 3. The server checks origin, JSON, cookie and token, then the rules: group exists (404), not already in it (409), a seat is free (409), no clash (409).
 4. The seat is taken by one `findOneAndUpdate` that only matches if you are not in the group and members are fewer than capacity, so two people can't both get the last seat. A second clash check runs right after, and if a clashing join slipped in at the same moment the join is undone.
 5. The page reloads the list and the card flips to Leave.
+
+```mermaid
+sequenceDiagram
+    participant U as Student
+    participant R as React page
+    participant A as Express API
+    participant D as MongoDB
+    U->>R: press Join
+    R->>A: POST /api/groups/:id/members with cookie and CSRF token
+    A->>A: check origin, token and login
+    A->>D: find the group and my groups that overlap it
+    D-->>A: group and any clashes
+    A->>D: findOneAndUpdate only if not a member and a seat is free
+    D-->>A: updated group, or nothing if the seat was just taken
+    A->>D: second clash check
+    A-->>R: 201 with the updated card, or 409 with a message
+    R-->>U: "You joined" and the card shows Leave
+```
 
 ## Roles
 

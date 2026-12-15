@@ -48,6 +48,14 @@ To run everything from one process, do `npm run build` in `client`, then `npm st
 
 **A quick tour:** log in as `demo` and join *Cloud project planning* (Tuesday 17:00). *Exam revision circle* (Tuesday 17:30) becomes disabled with a clash message. Open **My schedule**. Then log in as `admin`: groups you don't own now have an Edit button, and **Admin summary** appears in the menu.
 
+## Where to find what (for marking)
+
+- **Source and run steps:** this folder and "Running it" above. Seed and demo data: `server/scripts/seed.js` (the six sample groups plus a demo and an admin account).
+- **Report with diagrams and tests:** [`design-note.md`](design-note.md) (architecture, data model, join sequence, roles, test plan) and the "Tests" section here.
+- **Evidence of my work:** this is an individual project; the progress is in the commit history and the tags `assignment-1`, `assignment-2`, `assignment-3`.
+- **Secrets:** none in the repository. `.env` is git-ignored and only `.env.example` is committed.
+- **Reused code and AI help:** listed at the end of this file.
+
 ## Folders
 
 ```
