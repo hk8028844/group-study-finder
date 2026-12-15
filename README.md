@@ -2,7 +2,7 @@
 
 **CS 344 Web Engineering – Assignment 1**  
 **Assigned Idea:** 06 – Study Group Finder  
-**Instructor rule / data variant:** _<write your rule here and say where it shows up in the app>_
+**Instructor rule / data variant:** none given separately; my assigned topic is idea 06, Study Group Finder.
 **Live Demo:** https://hk8028844.github.io/group-study-finder/
 
 Study Group Finder is a simple web application that helps students find and join study groups for their courses. Students can browse available groups, search and filter them, check meeting details and available seats, or create a new group if they cannot find a suitable one.

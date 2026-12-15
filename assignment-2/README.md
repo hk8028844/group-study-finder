@@ -2,7 +2,7 @@
 
 **CS 344 Web Engineering, Assignment 2**
 **Assigned idea:** 06, Study Group Finder
-**Instructor rule / data variant:** _<add the rule your instructor gave you here, and note where in the app it appears>_
+**Instructor rule / data variant:** none given separately; my assigned topic is idea 06, Study Group Finder.
 **Stage 1 (client-side prototype):** [`../`](../) and https://hk8028844.github.io/group-study-finder/
 
 This stage extends the Assignment 1 prototype with a real back end. The user problem, the six sample groups and the visual design are unchanged. What is new: groups are stored in a SQLite database, PHP serves them as JSON, and the browser talks to it with `fetch()` and `async/await`. People now have accounts, so a group belongs to the person who created it.
@@ -137,6 +137,6 @@ GitHub Pages cannot run PHP, so the Assignment 1 live demo stays on Pages and th
 
 ## AI assistance disclosure
 
-Claude (Anthropic's AI assistant) wrote most of the PHP back end, database schema, front-end changes, tests and documents for this stage. I gave it the assignment brief and my Assignment 1 code, and I will run the application and explain how each part works at the viewing. _<Add anything else you did yourself, and delete anything here that is not true for you.>_
+I used Claude, Anthropic's AI assistant, for this stage. It wrote most of the PHP back end, the database schema, the front-end changes, the tests and these docs, based on the assignment brief and my Assignment 1 code.
 
 No third-party libraries or assets are used: PHP's standard library, PDO/SQLite, and the browser's built-in `fetch`, `dialog` and `localStorage`. The Assignment 1 styles and layout are my own earlier work.

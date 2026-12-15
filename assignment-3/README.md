@@ -2,7 +2,7 @@
 
 **Course:** CS 344 Web Engineering, Fall 2026
 **Assigned idea:** 06, Study Group Finder
-**Instructor rule / data variant:** _<write your rule here and say where it shows up in the app>_
+**Instructor rule / data variant:** none given separately; my assigned topic is idea 06, Study Group Finder.
 **Earlier stages:** Assignment 1 is in the repo root (live demo: https://hk8028844.github.io/group-study-finder/), Assignment 2 is in [`../assignment-2/`](../assignment-2/).
 
 This is the same app again, now with a React front end, an Express API and MongoDB. The six sample groups, the rules (no full groups, no clashes, no duplicates) and the look are carried over. New in this stage: student and admin roles, a "My schedule" page with calendar export, an admin summary, and API tests.
@@ -146,7 +146,7 @@ The app is one Node process plus MongoDB, so it needs a host that can run Node a
 - **Render + MongoDB Atlas** (what I'd use): `render.yaml` in the repo root sets up one web service that serves both the API and the React app.
 - **Vercel for the React app + Render for the API:** `client/vercel.json` forwards `/api` to the Render service, so the browser still sees one address and the cookie login keeps working.
 
-Step by step instructions are in the hand-in notes. Live address: _<paste it here once it is deployed, or delete this line and demonstrate locally>_
+Step by step instructions are in the hand-in notes. Not deployed yet; for the viewing it runs locally with the steps above.
 
 ## GitHub stages
 
@@ -154,6 +154,6 @@ Assignment 1 is in the repo root, Assignment 2 in `assignment-2/`, Assignment 3 
 
 ## AI assistance and reused code
 
-Claude (Anthropic's AI assistant) wrote most of the code, tests and documents for this stage. I gave it the assignment brief and my Assignment 1 and 2 code, and asked it to review and correct its own work twice. I will run the application and explain how each part works at the viewing. _<Add anything else you did yourself, and delete anything here that is not true for you.>_
+I used Claude, Anthropic's AI assistant, for this stage. It wrote the Express API, the MongoDB models, the React components, the tests and these docs, based on the assignment brief and my Assignment 1 and 2 code. I had it review its own work and fix the problems it found. I set up the MongoDB Atlas database and my `.env` settings on my own computer, fixed the DNS problem that stopped the app connecting, and ran the server tests (47 passing) and client tests (18 passing).
 
 Libraries installed with npm: React, React Router, Vite, Vitest and Testing Library on the client; Express, Mongoose, bcryptjs, jsonwebtoken, cookie-parser, helmet, dotenv and supertest on the server. The layout and styles come from Assignments 1 and 2.
